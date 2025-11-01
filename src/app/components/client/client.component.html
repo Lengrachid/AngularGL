@@ -1,0 +1,49 @@
+<table>
+    <!-- add table title bold and 13police -->
+    <caption style="font-weight: bold; font-size: 13px;">Client List</caption>
+    <!-- add table header -->   
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>age </th>
+            <th>numero</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let client of clients">
+            <td>{{ client.idclient }}</td>
+            <td>{{ client.nom}}</td>
+            <td>{{ client.prenom }}</td>
+            <td>{{ client.age}}</td>
+            <td>{{ client.numero}}</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="5">Total Clients: {{ clients.length }}</td>
+        </tr>
+    </tfoot>
+</table>
+
+    <!-- create a form vertical and and the submmit to the list -->
+    <form (ngSubmit)="addClient()" #clientForm="ngForm" class="form-vertical">
+        <h2>Add New Client</h2>
+        <label for="idclient">ID:</label>
+        <input type="text" id="idclient" [(ngModel)]="newClient.idclient" name="idclient" required>
+        <label for="nom">Nom:</label>
+        <input type="text" id="nom" [(ngModel)]="newClient.idclient" name="nom" required>
+        
+        <label for="prenom">Prenom:</label>
+        <input type="text" id="prenom" [(ngModel)]="newClient.prenom" name="prenom" required>
+        
+        <label for="age">Age:</label>
+        <input type="number" id="age" [(ngModel)]="newClient.age" name="age" required>
+        
+        <label for="numero">Numero:</label>
+        <input type="text" id="numero" [(ngModel)]="newClient.numero" name="numero" required>
+        
+        <button type="submit">Add Client</button>
+    </form>
